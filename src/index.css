@@ -1,0 +1,109 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-on-secondary-fixed: #2a1700;
+  --color-surface: #131314;
+  --color-surface-container: #201f20;
+  --color-on-tertiary-fixed-variant: #224c5d;
+  --color-primary-fixed-dim: #eebd8e;
+  --color-on-tertiary-fixed: #001f2a;
+  --color-surface-container-lowest: #0e0e0f;
+  --color-error-container: #93000a;
+  --color-tertiary-fixed-dim: #a3cce1;
+  --color-secondary-fixed-dim: #e7c092;
+  --color-tertiary-fixed: #bfe9fe;
+  --color-outline-variant: #50453b;
+  --color-surface-container-high: #2a2a2b;
+  --color-on-background: #e5e2e3;
+  --color-on-secondary-container: #d8b285;
+  --color-surface-container-highest: #353436;
+  --color-on-error-container: #ffdad6;
+  --color-outline: #9c8e83;
+  --color-on-secondary: #432b0a;
+  --color-on-surface-variant: #d4c4b7;
+  --color-on-primary-container: #3f2302;
+  --color-on-tertiary: #033545;
+  --color-secondary-container: #5f4421;
+  --color-surface-tint: #eebd8e;
+  --color-on-error: #690005;
+  --color-primary-container: #b4885d;
+  --color-surface-variant: #353436;
+  --color-inverse-primary: #7c5730;
+  --color-on-primary-fixed-variant: #61401b;
+  --color-inverse-surface: #e5e2e3;
+  --color-secondary: #e7c092;
+  --color-background: #131314;
+  --color-inverse-on-surface: #313031;
+  --color-tertiary: #a3cce1;
+  --color-primary-fixed: #ffdcbd;
+  --color-on-primary: #472a06;
+  --color-tertiary-container: #6e96aa;
+  --color-on-primary-fixed: #2c1600;
+  --color-secondary-fixed: #ffddb7;
+  --color-error: #ffb4ab;
+  --color-surface-dim: #131314;
+  --color-surface-container-low: #1c1b1c;
+  --color-on-tertiary-container: #002e3d;
+  --color-surface-bright: #3a393a;
+  --color-on-surface: #e5e2e3;
+  --color-primary: #eebd8e;
+  --color-on-secondary-fixed-variant: #5d411f;
+
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-persian: "Vazirmatn", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: #131314;
+    color: #e5e2e3;
+    font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+    scroll-padding-top: 84px;
+  }
+
+  html[dir="rtl"],
+  html[dir="rtl"] body,
+  html[dir="rtl"] h1,
+  html[dir="rtl"] h2,
+  html[dir="rtl"] h3,
+  html[dir="rtl"] h4,
+  html[dir="rtl"] p,
+  html[dir="rtl"] a,
+  html[dir="rtl"] button,
+  html[dir="rtl"] span,
+  html[dir="rtl"] li,
+  html[dir="rtl"] label {
+    font-family: "Vazirmatn", ui-sans-serif, system-ui, sans-serif;
+    letter-spacing: 0 !important;
+  }
+
+  *:focus-visible {
+    outline: 1px solid #eebd8e;
+    outline-offset: 3px;
+  }
+}
+
+@keyframes saya-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.saya-fade-in {
+  animation: saya-fade-in 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .saya-fade-in {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}

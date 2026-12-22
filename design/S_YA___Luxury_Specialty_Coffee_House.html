@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+
+<html class="dark scroll-smooth" dir="ltr" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SĀYA — Specialty Coffee House</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&amp;family=Plus+Jakarta+Sans:wght@300;400;500;600&amp;family=Vazirmatn:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-secondary-fixed": "#2a1700",
+            "surface": "#131314",
+            "surface-container": "#201f20",
+            "on-tertiary-fixed-variant": "#224c5d",
+            "primary-fixed-dim": "#eebd8e",
+            "on-tertiary-fixed": "#001f2a",
+            "surface-container-lowest": "#0e0e0f",
+            "error-container": "#93000a",
+            "tertiary-fixed-dim": "#a3cce1",
+            "secondary-fixed-dim": "#e7c092",
+            "tertiary-fixed": "#bfe9fe",
+            "outline-variant": "#50453b",
+            "surface-container-high": "#2a2a2b",
+            "on-background": "#e5e2e3",
+            "on-secondary-container": "#d8b285",
+            "surface-container-highest": "#353436",
+            "on-error-container": "#ffdad6",
+            "outline": "#9c8e83",
+            "on-secondary": "#432b0a",
+            "on-surface-variant": "#d4c4b7",
+            "on-primary-container": "#3f2302",
+            "on-tertiary": "#033545",
+            "secondary-container": "#5f4421",
+            "surface-tint": "#eebd8e",
+            "on-error": "#690005",
+            "primary-container": "#b4885d",
+            "surface-variant": "#353436",
+            "inverse-primary": "#7c5730",
+            "on-primary-fixed-variant": "#61401b",
+            "inverse-surface": "#e5e2e3",
+            "secondary": "#e7c092",
+            "background": "#131314",
+            "inverse-on-surface": "#313031",
+            "tertiary": "#a3cce1",
+            "primary-fixed": "#ffdcbd",
+            "on-primary": "#472a06",
+            "tertiary-container": "#6e96aa",
+            "on-primary-fixed": "#2c1600",
+            "secondary-fixed": "#ffddb7",
+            "error": "#ffb4ab",
+            "surface-dim": "#131314",
+            "surface-container-low": "#1c1b1c",
+            "on-tertiary-container": "#002e3d",
+            "surface-bright": "#3a393a",
+            "on-surface": "#e5e2e3",
+            "primary": "#eebd8e",
+            "on-secondary-fixed-variant": "#5d411f"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-lg": "2.5rem",
+            "gutter": "1.5rem",
+            "space-md": "1.5rem",
+            "space-xs": "0.5rem",
+            "space-xl": "4rem",
+            "space-sm": "1rem",
+            "margin": "2rem"
+          },
+          "fontFamily": {
+            "headline-lg-mobile": ["Playfair Display"],
+            "label-md": ["Plus Jakarta Sans"],
+            "body-sm": ["Plus Jakarta Sans"],
+            "display-lg-mobile": ["Playfair Display"],
+            "headline-lg": ["Playfair Display"],
+            "headline-md": ["Playfair Display"],
+            "display-lg": ["Playfair Display"],
+            "body-lg": ["Plus Jakarta Sans"],
+            "label-lg": ["Plus Jakarta Sans"],
+            "headline-sm": ["Playfair Display"],
+            "body-md": ["Plus Jakarta Sans"],
+            "label-sm": ["Plus Jakarta Sans"]
+          },
+          "fontSize": {
+            "headline-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "400" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.08em", "fontWeight": "500" }],
+            "body-sm": ["14px", { "lineHeight": "22px", "fontWeight": "400" }],
+            "display-lg-mobile": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.015em", "fontWeight": "400" }],
+            "headline-lg": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.015em", "fontWeight": "400" }],
+            "headline-md": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "400" }],
+            "display-lg": ["56px", { "lineHeight": "64px", "letterSpacing": "-0.02em", "fontWeight": "400" }],
+            "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+            "label-lg": ["13px", { "lineHeight": "18px", "letterSpacing": "0.08em", "fontWeight": "500" }],
+            "headline-sm": ["22px", { "lineHeight": "30px", "fontWeight": "500" }],
+            "body-md": ["16px", { "lineHeight": "26px", "fontWeight": "400" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.1em", "fontWeight": "500" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    html[dir="rtl"] body,
+    html[dir="rtl"] * {
+      font-family: 'Vazirmatn', sans-serif !important;
+      letter-spacing: 0 !important;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface antialiased selection:bg-primary selection:text-on-primary">
+<!-- TopNavBar -->
+<header class="sticky top-0 w-full z-50 bg-transparent dark:bg-transparent border-b border-outline-variant dark:border-outline-variant transition-colors duration-300" id="top-nav">
+<div class="flex justify-between items-center w-full max-w-7xl mx-auto px-6 md:px-12 py-4">
+<a class="font-headline-md text-headline-md tracking-widest text-on-surface dark:text-on-surface" data-i18n="brand" href="#home">SĀYA</a>
+<nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-8">
+<a class="nav-link text-primary dark:text-primary border-b border-primary dark:border-primary pb-1 font-label-md text-label-md hover:text-primary dark:hover:text-primary transition-colors duration-200" data-i18n="nav_home" href="#home">Home</a>
+<a class="nav-link text-on-surface-variant dark:text-on-surface-variant font-label-md text-label-md hover:text-primary dark:hover:text-primary transition-colors duration-200" data-i18n="nav_story" href="#story">Our Story</a>
+<a class="nav-link text-on-surface-variant dark:text-on-surface-variant font-label-md text-label-md hover:text-primary dark:hover:text-primary transition-colors duration-200" data-i18n="nav_menu" href="#menu">Menu</a>
+<a class="nav-link text-on-surface-variant dark:text-on-surface-variant font-label-md text-label-md hover:text-primary dark:hover:text-primary transition-colors duration-200" data-i18n="nav_experience" href="#experience">Experience</a>
+<a class="nav-link text-on-surface-variant dark:text-on-surface-variant font-label-md text-label-md hover:text-primary dark:hover:text-primary transition-colors duration-200" data-i18n="nav_gallery" href="#gallery">Gallery</a>
+<a class="nav-link text-on-surface-variant dark:text-on-surface-variant font-label-md text-label-md hover:text-primary dark:hover:text-primary transition-colors duration-200" data-i18n="nav_contact" href="#contact">Contact</a>
+</nav>
+<div class="flex items-center gap-4">
+<button aria-label="Switch Language" class="font-label-md text-label-md text-on-surface hover:text-primary border border-outline-variant px-3 py-1.5 transition-colors duration-200" id="lang-toggle" type="button">
+<span class="text-primary" id="lang-en">EN</span>
+<span class="text-outline-variant mx-1">/</span>
+<span class="text-on-surface-variant" id="lang-fa">FA</span>
+</button>
+<button aria-label="Toggle Menu" class="md:hidden text-on-surface hover:text-primary transition-colors" id="mobile-menu-btn" type="button">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</div>
+<!-- Mobile Navigation Drawer -->
+<div class="hidden md:hidden bg-surface-container-lowest border-t border-outline-variant px-6 py-6" id="mobile-menu">
+<div class="flex flex-col gap-4">
+<a class="mobile-nav-link font-label-md text-label-md text-primary" data-i18n="nav_home" href="#home">Home</a>
+<a class="mobile-nav-link font-label-md text-label-md text-on-surface-variant hover:text-primary" data-i18n="nav_story" href="#story">Our Story</a>
+<a class="mobile-nav-link font-label-md text-label-md text-on-surface-variant hover:text-primary" data-i18n="nav_menu" href="#menu">Menu</a>
+<a class="mobile-nav-link font-label-md text-label-md text-on-surface-variant hover:text-primary" data-i18n="nav_experience" href="#experience">Experience</a>
+<a class="mobile-nav-link font-label-md text-label-md text-on-surface-variant hover:text-primary" data-i18n="nav_gallery" href="#gallery">Gallery</a>
+<a class="mobile-nav-link font-label-md text-label-md text-on-surface-variant hover:text-primary" data-i18n="nav_contact" href="#contact">Contact</a>
+</div>
+</div>
+</header>
+<main>
+<!-- 1. Hero Experience -->
+<section class="relative min-h-[90vh] flex items-center justify-center overflow-hidden bg-surface-container-lowest" id="home">
+<img alt="SĀYA Specialty Pour-Over Extraction" class="absolute inset-0 w-full h-full object-cover object-center opacity-70" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCD0P2AscKOL_CrJS4ZsnIBVFwO7aCGB8Eke02lPuv78vRjtpcmz8Ou3ROhv3gCSRQ1nutTJE_h9V83eM9RmeIe3iC5HrwAz1YYiRJFVYzjCyfa5MwzANPrwL7mKTZjlQk9iOGIGqhV3pGVWh8wUx18gpnh4t21rdq_gTFFwTnNOsUxIGPI6QO5hrd10h5CVHOWy-PTYZ0RZT41P_Lg9tY6gh1UBhn-vUWztce3-oQ"/>
+<div class="absolute inset-0 bg-gradient-to-b from-surface-container-lowest/80 via-surface-container-lowest/50 to-surface"></div>
+<div class="relative z-10 max-w-4xl mx-auto px-6 md:px-12 text-center reveal">
+<p class="font-label-sm text-label-sm text-primary uppercase tracking-widest mb-6" data-i18n="hero_eyebrow">
+          SPECIALTY COFFEE HOUSE — EST. 2025
+        </p>
+<h1 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-on-surface mb-6" data-i18n="hero_title">
+          SĀYA
+        </h1>
+<p class="font-headline-sm text-headline-sm text-on-surface-variant max-w-xl mx-auto mb-10" data-i18n="hero_subtitle">
+          The Architecture of Quiet Ritual
+        </p>
+<div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+<a class="w-full sm:w-auto px-8 py-3.5 bg-primary-container text-on-primary-container font-label-md text-label-md hover:bg-primary transition-colors duration-200 border border-primary-container" data-i18n="hero_cta_menu" href="#menu">
+            Explore Menu
+          </a>
+<a class="w-full sm:w-auto px-8 py-3.5 bg-transparent text-on-surface font-label-md text-label-md border border-outline-variant hover:border-primary hover:text-primary transition-colors duration-200" data-i18n="hero_cta_story" href="#story">
+            Our Story
+          </a>
+</div>
+</div>
+</section>
+<!-- 2. Brand Story -->
+<section class="py-24 md:py-32 bg-surface border-t border-outline-variant" id="story">
+<div class="max-w-7xl mx-auto px-6 md:px-12">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+<div class="lg:col-span-5 reveal">
+<div class="border border-outline-variant bg-surface-container-low p-3">
+<img alt="SĀYA Architectural Interior" class="w-full h-[520px] object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDMqCv6UfVWTaPGW3cQ1vmQ9E8FWUaMu4R-jKsuyBTzkIn7v6_cSxIavN5jqkYu88fNvl_hs9zW7EaD0h_Yf8qecKU4wZhRViwSRzeqbtZfxK_fupFCaYhTkCmdEsUZgVqdOPVpM2QDsqzJdp8oL-Q08RHbCzMnJge5c3J-TBVM5JaZSHHzkG3N17Me0AjVgT-U4KISkzFis7Nw4YIAGR9N4WyYyc-nGlXQ3zR73Ks"/>
+</div>
+</div>
+<div class="lg:col-span-7 lg:ps-8 reveal">
+<p class="font-label-sm text-label-sm text-primary uppercase tracking-widest mb-4" data-i18n="story_eyebrow">
+              OUR PHILOSOPHY
+            </p>
+<h2 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mb-8" data-i18n="story_title">
+              Shadow, Light, and the Unhurried Pour
+            </h2>
+<div class="space-y-6 text-on-surface-variant font-body-md text-body-md">
+<p data-i18n="story_p1">
+                Named after the Persian word for shadow, SĀYA is conceived as a quiet architectural sanctuary away from the velocity of the city. Here, honed black basalt, charred timber, and muted bronze light frame the sensory ritual of specialty coffee.
+              </p>
+<p data-i18n="story_p2">
+                We partner directly with high-altitude micro-lots across Ethiopia, Colombia, and Panama, roasting in small batches to preserve delicate floral aromatics and terroir clarity. Every cup is measured to the tenth of a gram and extracted with calm precision.
+              </p>
+</div>
+<div class="mt-10 pt-8 border-t border-outline-variant grid grid-cols-2 sm:grid-cols-3 gap-6">
+<div>
+<p class="font-headline-md text-headline-md text-primary">92+</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-1" data-i18n="story_stat_1">SCA Cupping Score</p>
+</div>
+<div>
+<p class="font-headline-md text-headline-md text-primary">1,950m</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-1" data-i18n="story_stat_2">Average Elevation</p>
+</div>
+<div>
+<p class="font-headline-md text-headline-md text-primary">12kg</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-1" data-i18n="story_stat_3">Small-Batch Drum</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 3. Signature Menu -->
+<section class="py-24 md:py-32 bg-surface-container-lowest border-t border-outline-variant" id="menu">
+<div class="max-w-7xl mx-auto px-6 md:px-12">
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6 reveal">
+<div>
+<p class="font-label-sm text-label-sm text-primary uppercase tracking-widest mb-3" data-i18n="menu_eyebrow">
+              CURATED OFFERINGS
+            </p>
+<h2 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface" data-i18n="menu_title">
+              The Menu
+            </h2>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant max-w-md" data-i18n="menu_subtitle">
+            Seasonal single-origin harvests, precision espresso extractions, and house-made botanical infusions.
+          </p>
+</div>
+<!-- Category Tabs -->
+<div aria-label="Menu Categories" class="flex flex-wrap gap-2 mb-12 border-b border-outline-variant pb-4 reveal" role="tablist">
+<button class="menu-tab px-5 py-2.5 font-label-md text-label-md border border-primary bg-surface-container text-primary transition-colors duration-200" data-category="specialty" data-i18n="tab_specialty" type="button">Specialty Coffee</button>
+<button class="menu-tab px-5 py-2.5 font-label-md text-label-md border border-outline-variant bg-transparent text-on-surface-variant hover:border-primary hover:text-primary transition-colors duration-200" data-category="espresso" data-i18n="tab_espresso" type="button">Espresso-Based</button>
+<button class="menu-tab px-5 py-2.5 font-label-md text-label-md border border-outline-variant bg-transparent text-on-surface-variant hover:border-primary hover:text-primary transition-colors duration-200" data-category="signature" data-i18n="tab_signature" type="button">Signature</button>
+<button class="menu-tab px-5 py-2.5 font-label-md text-label-md border border-outline-variant bg-transparent text-on-surface-variant hover:border-primary hover:text-primary transition-colors duration-200" data-category="cold" data-i18n="tab_cold" type="button">Cold Drinks</button>
+<button class="menu-tab px-5 py-2.5 font-label-md text-label-md border border-outline-variant bg-transparent text-on-surface-variant hover:border-primary hover:text-primary transition-colors duration-200" data-category="pastries" data-i18n="tab_pastries" type="button">Pastries</button>
+</div>
+<!-- Menu Items Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6 reveal" id="menu-grid">
+<!-- Populated dynamically via JS -->
+</div>
+</div>
+</section>
+<!-- 4. Coffee Experience -->
+<section class="py-24 md:py-32 bg-surface border-t border-outline-variant" id="experience">
+<div class="max-w-7xl mx-auto px-6 md:px-12">
+<div class="mb-16 reveal">
+<p class="font-label-sm text-label-sm text-primary uppercase tracking-widest mb-3" data-i18n="exp_eyebrow">
+            THE CRAFT
+          </p>
+<h2 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface" data-i18n="exp_title">
+            Three Pillars of Extraction
+          </h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<article class="group bg-surface-container-low border border-outline-variant p-8 hover:border-primary transition-colors duration-300 reveal">
+<span class="font-label-md text-label-md text-primary block mb-6">01</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-4 group-hover:text-primary transition-colors" data-i18n="exp_1_title">
+              Single-Origin Terroir
+            </h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant" data-i18n="exp_1_desc">
+              Traceable micro-lots harvested at peak ripeness from volcanic soils, celebrating the distinct mineral and floral character of each region.
+            </p>
+</article>
+<article class="group bg-surface-container-low border border-outline-variant p-8 hover:border-primary transition-colors duration-300 reveal">
+<span class="font-label-md text-label-md text-primary block mb-6">02</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-4 group-hover:text-primary transition-colors" data-i18n="exp_2_title">
+              Precision Roasting
+            </h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant" data-i18n="exp_2_desc">
+              Light-to-medium Nordic-inspired roast profiles monitored via real-time thermodynamics to unlock natural sweetness without bitterness.
+            </p>
+</article>
+<article class="group bg-surface-container-low border border-outline-variant p-8 hover:border-primary transition-colors duration-300 reveal">
+<span class="font-label-md text-label-md text-primary block mb-6">03</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-4 group-hover:text-primary transition-colors" data-i18n="exp_3_title">
+              Ritual Extraction
+            </h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant" data-i18n="exp_3_desc">
+              Remineralized water, hand-calibrated grinders, and unhurried pour-over choreography designed to honor every gram of coffee.
+            </p>
+</article>
+</div>
+</div>
+</section>
+<!-- 5. Visual Gallery -->
+<section class="py-24 md:py-32 bg-surface-container-lowest border-t border-outline-variant" id="gallery">
+<div class="max-w-7xl mx-auto px-6 md:px-12">
+<div class="mb-14 reveal">
+<p class="font-label-sm text-label-sm text-primary uppercase tracking-widest mb-3" data-i18n="gal_eyebrow">
+            ATMOSPHERE
+          </p>
+<h2 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface" data-i18n="gal_title">
+            Quiet Architecture
+          </h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+<div class="md:col-span-7 border border-outline-variant bg-surface-container-low overflow-hidden group reveal">
+<div class="relative overflow-hidden">
+<img class="w-full h-80 md:h-[420px] object-cover group-hover:scale-105 transition-transform duration-700" data-alt="Minimalist luxury specialty coffee bar counter crafted from honed black basalt stone and charred cedar wood, soft warm bronze pendant lighting casting gentle pools of light in a serene dark obsidian interior, Aesop and Leica editorial photography style, crisp architectural lines, no text." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDC8PVXwvLHXhukCjGDRgRtJYhTXSUo7sQNulexDWCyO5IaiVKP1f-McBzyfwqVH-9AE_CrfW6T1efxN6rM-9azOrnxlC95ogsSyXIU-XR_GQIOONL6ZXE1nl9NqIOQlINyK-mHntbisUV1vHxbwKo3NQG5s1tzEfypIF6GDDAo80qvdPiMkD3FZfDXndGxASsEtLhNwa3tJdgZis_FtXLjER6ftXgTpUDZr9w5Gjk"/>
+</div>
+<div class="p-5 border-t border-outline-variant flex justify-between items-center">
+<span class="font-body-sm text-body-sm text-on-surface" data-i18n="gal_cap_1">Honed Basalt Tasting Bar</span>
+<span class="font-label-sm text-label-sm text-primary">01</span>
+</div>
+</div>
+<div class="md:col-span-5 border border-outline-variant bg-surface-container-low overflow-hidden group reveal">
+<div class="relative overflow-hidden">
+<img class="w-full h-80 md:h-[420px] object-cover group-hover:scale-105 transition-transform duration-700" data-alt="Close-up editorial photograph of a matte black ceramic pour-over coffee dripper resting on a dark slate tray with a hand-blown glass carafe, delicate steam rising in moody chiaroscuro lighting, warm amber and bronze highlights, minimalist luxury coffee house aesthetic, no text." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDjG3oiS9sB9TuOoJdursuaDigwkzVV8m2t1tt7Yu6ctXznytbuHhio_nDLSbURPmQj7COPAA_CcfJKGF-xbgwHcSCpFQe_wVVizd2AX5ShN8_23WXUzaaFUbcc-INN96heCi79g4LbSllP-rbVr6XI1zlgmIFDieHRlvaAeBuBBN54glyCNaYOdG1n_eS61Mztodqy9aLTqQpCZxpGNotcn5Pu96BWqSA_7gh2yOQ"/>
+</div>
+<div class="p-5 border-t border-outline-variant flex justify-between items-center">
+<span class="font-body-sm text-body-sm text-on-surface" data-i18n="gal_cap_2">Single-Origin Pour-Over</span>
+<span class="font-label-sm text-label-sm text-primary">02</span>
+</div>
+</div>
+<div class="md:col-span-5 border border-outline-variant bg-surface-container-low overflow-hidden group reveal">
+<div class="relative overflow-hidden">
+<img class="w-full h-80 object-cover group-hover:scale-105 transition-transform duration-700" data-alt="Artisanal signature iced coffee served in a thin-walled crystal glass with a single hand-carved clear ice sphere, rich amber espresso cascading into cold botanical tonic, dark charcoal stone surface, warm bronze rim lighting, luxury editorial photography, no text." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDqInI-oJ5lGtvWkEG_qMyTJGj_Tc0LioVyHEiAbc5ipgx5WSQ9ySqWIlK-oyrgyJwwAzrFeIRR0dTS395KIql7AvlddbWDBu6ujqU1Gg9pKAA1nQqa4CyC2ByTyKbMxe0WxQVctNgnkMMQPgglH3rUZzpkRH9JXzEYQrWSdMJmgh7Hqx8eBdNoGmd9W1FifIqYlLViMcohPFnR6mFrEZ4GMUPqdevCUq3pNHC_tDU"/>
+</div>
+<div class="p-5 border-t border-outline-variant flex justify-between items-center">
+<span class="font-body-sm text-body-sm text-on-surface" data-i18n="gal_cap_3">Smoked Cardamom Tonic</span>
+<span class="font-label-sm text-label-sm text-primary">03</span>
+</div>
+</div>
+<div class="md:col-span-7 border border-outline-variant bg-surface-container-low overflow-hidden group reveal">
+<div class="relative overflow-hidden">
+<img class="w-full h-80 object-cover group-hover:scale-105 transition-transform duration-700" data-alt="Serene minimalist coffee lounge seating area with low-profile dark oak benches, textured plaster walls in deep charcoal, warm indirect architectural lighting, curated ceramic vessels on a monolithic stone table, calm gallery-like atmosphere, Leica photography, no text." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD0ii4MZqcgc4e-1jz1fJam1Tza1eLnYtSW4nXu55DZdgEjlXeI8NcPBWEAR0yhtUNw8oW1OLKCnAmsIGvgetC6R30_jdzyGfVAxN9uFqiVVWTG-up_OSTO3z2A2RaAw68vuUnRJhzZP38qWP78lVIIwzLnD0Ds7CM2-1fT1IybGmpP5k3ut9-k8EfUI2-h5yui5k9v2T46T5p4h6DUxUUsu8Ffj9tySe11p9UbRNk"/>
+</div>
+<div class="p-5 border-t border-outline-variant flex justify-between items-center">
+<span class="font-body-sm text-body-sm text-on-surface" data-i18n="gal_cap_4">The Listening Lounge</span>
+<span class="font-label-sm text-label-sm text-primary">04</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 6. Location & Contact -->
+<section class="py-24 md:py-32 bg-surface border-t border-outline-variant" id="contact">
+<div class="max-w-7xl mx-auto px-6 md:px-12">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-stretch">
+<div class="lg:col-span-5 flex flex-col justify-between reveal">
+<div>
+<p class="font-label-sm text-label-sm text-primary uppercase tracking-widest mb-3" data-i18n="contact_eyebrow">
+                VISIT US
+              </p>
+<h2 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mb-8" data-i18n="contact_title">
+                Flagship Sanctuary
+              </h2>
+<div class="space-y-8 border-t border-outline-variant pt-8">
+<div>
+<p class="font-label-sm text-label-sm text-primary uppercase mb-2" data-i18n="contact_addr_label">Address</p>
+<p class="font-body-md text-body-md text-on-surface" data-i18n="contact_addr_val">No. 14, Fereshteh St., Elahieh, Tehran</p>
+</div>
+<div>
+<p class="font-label-sm text-label-sm text-primary uppercase mb-2" data-i18n="contact_hours_label">Opening Hours</p>
+<p class="font-body-md text-body-md text-on-surface" data-i18n="contact_hours_val">Daily — 08:00 to 23:00</p>
+</div>
+<div>
+<p class="font-label-sm text-label-sm text-primary uppercase mb-2" data-i18n="contact_concierge_label">Concierge</p>
+<p class="font-body-md text-body-md text-on-surface">hello@sayacoffee.com</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">+98 21 2265 0014</p>
+</div>
+</div>
+</div>
+<div class="mt-10 pt-8 border-t border-outline-variant flex items-center gap-6">
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors" href="#">INSTAGRAM</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors" href="#">JOURNAL</a>
+</div>
+</div>
+<div class="lg:col-span-7 reveal">
+<div class="h-full min-h-[360px] border border-outline-variant bg-surface-container-low p-3 flex flex-col">
+<img class="w-full h-full min-h-[320px] object-cover flex-1" data-alt="Minimalist dark architectural city map of Elahieh Tehran in matte obsidian black and charcoal gray with subtle hairline bronze street grid lines and a single muted bronze location pin, high-contrast luxury editorial cartography, no text." data-location="Tehran" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDNM7HO44jeZJ6Ph77LmpbGclNtfSZ2AfYjXXEH7QDyQeQqDbAmHuaIG5GCG1Fviy2tDeDMxZMWbriLaPXqA5PE55jpY6kwSrTjd6wyjvGjTg9iCHWEgQWBGjIum4OcfSgvun1_bQL654zaifB5OehIqVQ1NyKugHXYASQsc2rldfdPCUVx430odEGxaCBu86PazO5SjrqLcMCfMuTshI3c0aDeI1kNqhJcN53_neU"/>
+<div class="pt-4 px-2 pb-1 flex justify-between items-center">
+<span class="font-label-sm text-label-sm text-on-surface-variant" data-i18n="map_caption">35.7921° N, 51.4256° E — ELAHIEH FLAGSHIP</span>
+<span class="material-symbols-outlined text-primary text-base">north_east</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full bg-surface dark:bg-surface border-t border-outline-variant dark:border-outline-variant">
+<div class="flex flex-col md:flex-row justify-between items-center w-full max-w-7xl mx-auto px-6 md:px-12 py-10 gap-6">
+<div class="flex flex-col md:flex-row items-center gap-4 md:gap-8">
+<span class="font-headline-sm text-headline-sm tracking-widest text-on-surface dark:text-on-surface" data-i18n="brand">SĀYA</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant" data-i18n="footer_copy">© 2025 SĀYA Specialty Coffee House. All rights reserved.</span>
+</div>
+<div class="flex flex-wrap justify-center gap-6">
+<a class="text-primary dark:text-primary font-label-sm text-label-sm hover:text-primary dark:hover:text-primary transition-colors duration-200" data-i18n="nav_home" href="#home">Home</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant font-label-sm text-label-sm hover:text-primary dark:hover:text-primary transition-colors duration-200" data-i18n="nav_story" href="#story">Our Story</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant font-label-sm text-label-sm hover:text-primary dark:hover:text-primary transition-colors duration-200" data-i18n="nav_menu" href="#menu">Menu</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant font-label-sm text-label-sm hover:text-primary dark:hover:text-primary transition-colors duration-200" data-i18n="nav_experience" href="#experience">Experience</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant font-label-sm text-label-sm hover:text-primary dark:hover:text-primary transition-colors duration-200" data-i18n="nav_gallery" href="#gallery">Gallery</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant font-label-sm text-label-sm hover:text-primary dark:hover:text-primary transition-colors duration-200" data-i18n="nav_contact" href="#contact">Contact</a>
+</div>
+</div>
+</footer>
+<script>
+    const translations = {
+      en: {
+        brand: "SĀYA",
+        nav_home: "Home",
+        nav_story: "Our Story",
+        nav_menu: "Menu",
+        nav_experience: "Experience",
+        nav_gallery: "Gallery",
+        nav_contact: "Contact",
+        hero_eyebrow: "SPECIALTY COFFEE HOUSE — EST. 2025",
+        hero_title: "SĀYA",
+        hero_subtitle: "The Architecture of Quiet Ritual",
+        hero_cta_menu: "Explore Menu",
+        hero_cta_story: "Our Story",
+        story_eyebrow: "OUR PHILOSOPHY",
+        story_title: "Shadow, Light, and the Unhurried Pour",
+        story_p1: "Named after the Persian word for shadow, SĀYA is conceived as a quiet architectural sanctuary away from the velocity of the city. Here, honed black basalt, charred timber, and muted bronze light frame the sensory ritual of specialty coffee.",
+        story_p2: "We partner directly with high-altitude micro-lots across Ethiopia, Colombia, and Panama, roasting in small batches to preserve delicate floral aromatics and terroir clarity. Every cup is measured to the tenth of a gram and extracted with calm precision.",
+        story_stat_1: "SCA Cupping Score",
+        story_stat_2: "Average Elevation",
+        story_stat_3: "Small-Batch Drum",
+        menu_eyebrow: "CURATED OFFERINGS",
+        menu_title: "The Menu",
+        menu_subtitle: "Seasonal single-origin harvests, precision espresso extractions, and house-made botanical infusions.",
+        tab_specialty: "Specialty Coffee",
+        tab_espresso: "Espresso-Based",
+        tab_signature: "Signature",
+        tab_cold: "Cold Drinks",
+        tab_pastries: "Pastries",
+        exp_eyebrow: "THE CRAFT",
+        exp_title: "Three Pillars of Extraction",
+        exp_1_title: "Single-Origin Terroir",
+        exp_1_desc: "Traceable micro-lots harvested at peak ripeness from volcanic soils, celebrating the distinct mineral and floral character of each region.",
+        exp_2_title: "Precision Roasting",
+        exp_2_desc: "Light-to-medium Nordic-inspired roast profiles monitored via real-time thermodynamics to unlock natural sweetness without bitterness.",
+        exp_3_title: "Ritual Extraction",
+        exp_3_desc: "Remineralized water, hand-calibrated grinders, and unhurried pour-over choreography designed to honor every gram of coffee.",
+        gal_eyebrow: "ATMOSPHERE",
+        gal_title: "Quiet Architecture",
+        gal_cap_1: "Honed Basalt Tasting Bar",
+        gal_cap_2: "Single-Origin Pour-Over",
+        gal_cap_3: "Smoked Cardamom Tonic",
+        gal_cap_4: "The Listening Lounge",
+        contact_eyebrow: "VISIT US",
+        contact_title: "Flagship Sanctuary",
+        contact_addr_label: "Address",
+        contact_addr_val: "No. 14, Fereshteh St., Elahieh, Tehran",
+        contact_hours_label: "Opening Hours",
+        contact_hours_val: "Daily — 08:00 to 23:00",
+        contact_concierge_label: "Concierge",
+        map_caption: "35.7921° N, 51.4256° E — ELAHIEH FLAGSHIP",
+        footer_copy: "© 2025 SĀYA Specialty Coffee House. All rights reserved."
+      },
+      fa: {
+        brand: "سایه",
+        nav_home: "خانه",
+        nav_story: "داستان ما",
+        nav_menu: "منو",
+        nav_experience: "تجربه",
+        nav_gallery: "گالری",
+        nav_contact: "تماس",
+        hero_eyebrow: "خانه قهوه تخصصی — تأسیس ۲۰۲۵",
+        hero_title: "سایه",
+        hero_subtitle: "معماریِ آیینِ آرامش",
+        hero_cta_menu: "مشاهده منو",
+        hero_cta_story: "داستان ما",
+        story_eyebrow: "فلسفه ما",
+        story_title: "سایه، نور و عصاره‌گیریِ بی‌شتاب",
+        story_p1: "سایه پناهگاهی معماری‌شده به دور از هیاهوی شهر است؛ فضایی که در آن سنگ بازالت سیاه، چوب سوخته و نور برنزِ ملایم، آیین حسیِ قهوه تخصصی را قاب می‌گیرند.",
+        story_p2: "ما مستقیماً با مزارع مرتفع اتیوپی، کلمبیا و پاناما همکاری می‌کنیم و دانه‌ها را در دسته‌های کوچک برشته می‌سازیم تا عطرهای گلی و اصالت خاستگاه حفظ شود. هر فنجان با دقت دهم گرم وزن‌کشی و عصاره‌گیری می‌شود.",
+        story_stat_1: "امتیاز کیفی SCA",
+        story_stat_2: "میانگین ارتفاع",
+        story_stat_3: "رستری دسته‌ای کوچک",
+        menu_eyebrow: "انتخاب‌های ویژه",
+        menu_title: "منو",
+        menu_subtitle: "محصولات فصلی تک‌خاستگاه، عصاره‌گیری دقیق اسپرسو و نوشیدنی‌های گیاهی دست‌ساز.",
+        tab_specialty: "قهوه تخصصی",
+        tab_espresso: "بر پایه اسپرسو",
+        tab_signature: "امضای سایه",
+        tab_cold: "نوشیدنی سرد",
+        tab_pastries: "شیرینی‌ها",
+        exp_eyebrow: "هنر ساخت",
+        exp_title: "سه ستون عصاره‌گیری",
+        exp_1_title: "اصالت خاستگاه",
+        exp_1_desc: "دانه‌های قابل ردیابی برداشت‌شده در اوج رسیدگی از خاک‌های آتشفشانی، با طعمی متمایز از هر منطقه.",
+        exp_2_title: "برشته‌کاری دقیق",
+        exp_2_desc: "پروفیل‌های برشته‌کاری روشن تا متوسط با کنترل ترمودینامیکی برای آزادسازی شیرینی طبیعی بدون تلخی.",
+        exp_3_title: "آیین دم‌آوری",
+        exp_3_desc: "آب معدنی‌شده، آسیاب‌های کالیبره‌شده دستی و دم‌آوری آرام برای احترام به هر گرم قهوه.",
+        gal_eyebrow: "فضا و اتمسفر",
+        gal_title: "معماریِ خاموش",
+        gal_cap_1: "بار مزه سنگ بازالت",
+        gal_cap_2: "دم‌آوری دستی تک‌خاستگاه",
+        gal_cap_3: "تونیک هل دودی",
+        gal_cap_4: "سالن آرامش و شنیدن",
+        contact_eyebrow: "ملاقات با ما",
+        contact_title: "شعبه مرکزی",
+        contact_addr_label: "نشانی",
+        contact_addr_val: "تهران، الهیه، خیابان فرشته، پلاک ۱۴",
+        contact_hours_label: "ساعات کاری",
+        contact_hours_val: "همه‌روزه — ۰۸:۰۰ تا ۲۳:۰۰",
+        contact_concierge_label: "ارتباط",
+        map_caption: "۳۵.۷۹۲۱° شمالی، ۵۱.۴۲۵۶° شرقی — شعبه الهیه",
+        footer_copy: "© ۲۰۲۵ خانه قهوه تخصصی سایه. تمامی حقوق محفوظ است."
+      }
+    };
+
+    const menuData = {
+      specialty: [
+        {
+          en: { name: "Ethiopia Guji Hambela", notes: "Jasmine blossom, bergamot, white peach", origin: "Washed · 2,100m · V60", price: "$8.50" },
+          fa: { name: "اتیوپی گوجی هامبلا", notes: "شکوفه یاس، برگاموت، هلوی سفید", origin: "شسته · ۲۱۰۰ متر · V60", price: "۸.۵۰ دلار" }
+        },
+        {
+          en: { name: "Panama Boquete Geisha", notes: "Mandarin zest, honeysuckle, silky tea body", origin: "Natural · 1,850m · Kalita", price: "$14.00" },
+          fa: { name: "پاناما بوکته گیشا", notes: "پوست نارنگی، پیچ امین‌الدوله، بافت ابریشمی", origin: "طبیعی · ۱۸۵۰ متر · کالیتا", price: "۱۴.۰۰ دلار" }
+        },
+        {
+          en: { name: "Colombia Huila Pink Bourbon", notes: "Blood orange, hibiscus, cane sugar", origin: "Honey · 1,900m · Origami", price: "$9.50" },
+          fa: { name: "کلمبیا هویلا پینک بوربون", notes: "پرتقال خونی، چای ترش، نیشکر", origin: "عسلی · ۱۹۰۰ متر · اوریگامی", price: "۹.۵۰ دلار" }
+        },
+        {
+          en: { name: "Kenya Nyeri SL28", notes: "Blackcurrant, rhubarb, vibrant acidity", origin: "Washed · 1,950m · Chemex", price: "$9.00" },
+          fa: { name: "کنیا نیری SL28", notes: "انگورفرنگی سیاه، ریواس، اسیدیته شفاف", origin: "شسته · ۱۹۵۰ متر · کمکس", price: "۹.۰۰ دلار" }
+        }
+      ],
+      espresso: [
+        {
+          en: { name: "SĀYA House Espresso", notes: "Dark cacao, roasted hazelnut, dried fig", origin: "Double Shot · 18g in / 36g out", price: "$5.00" },
+          fa: { name: "اسپرسو اختصاصی سایه", notes: "کاکائوی تلخ، فندق برشته، انجیر خشک", origin: "دبل شات · ۱۸ گرم", price: "۵.۰۰ دلار" }
+        },
+        {
+          en: { name: "Cortado", notes: "Equal parts velvety micro-foam and espresso", origin: "4.5 oz · Whole or Oat", price: "$5.50" },
+          fa: { name: "کورتادو", notes: "ترکیب برابر اسپرسو و فوم شیر مخملی", origin: "۱۳۰ میلی‌لیتر · شیر تازه یا جو", price: "۵.۵۰ دلار" }
+        },
+        {
+          en: { name: "Flat White", notes: "Silky texture with balanced caramel sweetness", origin: "6 oz · Single-Origin", price: "$6.00" },
+          fa: { name: "فلت وایت", notes: "بافت ابریشمی با شیرینی متعادل کارامل", origin: "۱۸۰ میلی‌لیتر · تک‌خاستگاه", price: "۶.۰۰ دلار" }
+        },
+        {
+          en: { name: "Cappuccino", notes: "Rich espresso crowned with dense warm foam", origin: "6 oz · Traditional", price: "$6.00" },
+          fa: { name: "کاپوچینو", notes: "اسپرسوی غنی با فوم گرم و متراکم", origin: "۱۸۰ میلی‌لیتر · کلاسیک", price: "۶.۰۰ دلار" }
+        }
+      ],
+      signature: [
+        {
+          en: { name: "Saffron & Cardamom Cortado", notes: "Infused with Khorasan saffron and crushed green cardamom", origin: "Warm · House Botanical", price: "$7.50" },
+          fa: { name: "کورتادو زعفران و هل", notes: "دم‌کرده با زعفران خراسان و هل سبز تازه", origin: "گرم · عصاره گیاهی سایه", price: "۷.۵۰ دلار" }
+        },
+        {
+          en: { name: "Black Sesame Velvet Latte", notes: "Toasted black sesame paste, oat milk, espresso", origin: "Warm or Iced", price: "$7.50" },
+          fa: { name: "لاته مخملی کنجد سیاه", notes: "خمیر کنجد سیاه برشته، شیر جو و اسپرسو", origin: "گرم یا سرد", price: "۷.۵۰ دلار" }
+        },
+        {
+          en: { name: "Smoked Damask Rose Tonic", notes: "Double espresso over rosewater botanical tonic", origin: "Chilled · Hand-carved Ice", price: "$8.00" },
+          fa: { name: "تونیک گلاب دودی", notes: "دبل اسپرسو روی تونیک گیاهی و گلاب کاشان", origin: "سرد · یخ دست‌تراش", price: "۸.۰۰ دلار" }
+        }
+      ],
+      cold: [
+        {
+          en: { name: "18-Hour Kyoto Slow Drip", notes: "Crisp, liqueur-like body with cacao nib finish", origin: "Single-Origin · 200ml", price: "$8.00" },
+          fa: { name: "کلد برو ۱۸ ساعته کیوتو", notes: "بافت شفاف و غلیظ با طعم کاکائو", origin: "تک‌خاستگاه · ۲۰۰ میلی‌لیتر", price: "۸.۰۰ دلار" }
+        },
+        {
+          en: { name: "Iced Matcha Uji", notes: "Ceremonial first-harvest Uji matcha over ice", origin: "Oat or Almond Milk", price: "$7.50" },
+          fa: { name: "آیس ماچای اوجی", notes: "ماچای تشریفاتی برداشت اول ژاپن", origin: "شیر جو یا بادام", price: "۷.۵۰ دلار" }
+        },
+        {
+          en: { name: "Cascara Sparkling Infusion", notes: "Sun-dried coffee cherry tea with sparkling water", origin: "Lightly Caffeinated", price: "$6.50" },
+          fa: { name: "دمنوش گازدار کاسکارا", notes: "چای پوست گیلاس قهوه با آب گازدار", origin: "کافئین ملایم", price: "۶.۵۰ دلار" }
+        }
+      ],
+      pastries: [
+        {
+          en: { name: "Croissant au Beurre", notes: "72-hour fermented French butter laminated pastry", origin: "Baked Fresh at 07:30", price: "$5.00" },
+          fa: { name: "کروسان کره فرانسوی", notes: "خمیر هزارلا با تخمیر ۷۲ ساعته و کره", origin: "پخت تازه ساعت ۰۷:۳۰", price: "۵.۰۰ دلار" }
+        },
+        {
+          en: { name: "Pistachio & Rose Financier", notes: "Brown butter almond cake with Damghan pistachio", origin: "Gluten-Light", price: "$5.50" },
+          fa: { name: "فینانسیه پسته و گلاب", notes: "کیک بادام و کره قهوه‌ای با پسته دامغان", origin: "تازه و معطر", price: "۵.۵۰ دلار" }
+        },
+        {
+          en: { name: "Dark Chocolate Tart", notes: "70% single-origin ganache, flaky cacao crust", origin: "Sea Salt Finish", price: "$6.50" },
+          fa: { name: "تارت شکلات تلخ", notes: "گاناش ۷۰ درصد تک‌خاستگاه و نمک دریا", origin: "کراست کاکائویی", price: "۶.۵۰ دلار" }
+        }
+      ]
+    };
+
+    let currentLang = "en";
+    let currentCategory = "specialty";
+
+    function renderMenu() {
+      const grid = document.getElementById("menu-grid");
+      const items = menuData[currentCategory] || [];
+      grid.innerHTML = items.map(item => {
+        const data = item[currentLang];
+        return `
+          <div class="group bg-surface-container-low border border-outline-variant p-6 hover:border-primary transition-colors duration-200 flex flex-col justify-between">
+            <div class="flex justify-between items-start gap-4 mb-3">
+              <h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">${data.name}</h3>
+              <span class="font-label-lg text-label-lg text-primary whitespace-nowrap">${data.price}</span>
+            </div>
+            <p class="font-body-sm text-body-sm text-on-surface-variant mb-4">${data.notes}</p>
+            <div class="pt-3 border-t border-outline-variant">
+              <span class="font-label-sm text-label-sm text-outline">${data.origin}</span>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      const htmlEl = document.documentElement;
+      htmlEl.setAttribute("lang", lang);
+      htmlEl.setAttribute("dir", lang === "fa" ? "rtl" : "ltr");
+
+      document.getElementById("lang-en").className = lang === "en" ? "text-primary" : "text-on-surface-variant";
+      document.getElementById("lang-fa").className = lang === "fa" ? "text-primary" : "text-on-surface-variant";
+
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (translations[lang][key]) {
+          el.textContent = translations[lang][key];
+        }
+      });
+
+      renderMenu();
+    }
+
+    document.getElementById("lang-toggle").addEventListener("click", () => {
+      setLanguage(currentLang === "en" ? "fa" : "en");
+    });
+
+    document.querySelectorAll(".menu-tab").forEach(tab => {
+      tab.addEventListener("click", () => {
+        currentCategory = tab.getAttribute("data-category");
+        document.querySelectorAll(".menu-tab").forEach(t => {
+          t.classList.remove("border-primary", "bg-surface-container", "text-primary");
+          t.classList.add("border-outline-variant", "bg-transparent", "text-on-surface-variant");
+        });
+        tab.classList.remove("border-outline-variant", "bg-transparent", "text-on-surface-variant");
+        tab.classList.add("border-primary", "bg-surface-container", "text-primary");
+        renderMenu();
+      });
+    });
+
+    // Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById("mobile-menu-btn");
+    const mobileMenu = document.getElementById("mobile-menu");
+    mobileMenuBtn.addEventListener("click", () => {
+      mobileMenu.classList.toggle("hidden");
+    });
+    document.querySelectorAll(".mobile-nav-link").forEach(link => {
+      link.addEventListener("click", () => {
+        mobileMenu.classList.add("hidden");
+      });
+    });
+
+    // Sticky Header Backdrop on Scroll
+    const topNav = document.getElementById("top-nav");
+    window.addEventListener("scroll", () => {
+      if (window.scrollY > 40) {
+        topNav.classList.remove("bg-transparent", "dark:bg-transparent");
+        topNav.classList.add("bg-surface-container-lowest/90", "backdrop-blur-md");
+      } else {
+        topNav.classList.add("bg-transparent", "dark:bg-transparent");
+        topNav.classList.remove("bg-surface-container-lowest/90", "backdrop-blur-md");
+      }
+    });
+
+    // Scroll Reveal Observer
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+
+    // Initial Menu Render
+    renderMenu();
+  </script>
+</body></html>
